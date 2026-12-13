@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "faxette",
+  "displayName": "Faxette",
+  "description": "Send a fax from your agent: it finds the official fax number, uploads your files and gives you a link to check and pay, or sends from your credit.",
+  "version": "0.8.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Please fax referral.pdf to Dr. Lee's office.",
+    "How is my last fax doing?",
+    "What faxes came into our office today?"
+  ],
+  "author": {
+    "name": "Faxette",
+    "url": "https://faxette.com"
+  },
+  "homepage": "https://faxette.com/mcp",
+  "repository": "https://github.com/goosegods/faxette-plugins",
+  "license": "MIT",
+  "keywords": [
+    "fax",
+    "faxing",
+    "mcp"
+  ]
+}
