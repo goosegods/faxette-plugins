@@ -8,7 +8,7 @@
       "name": "faxette",
       "source": {
         "source": "local",
-        "path": "./plugins/faxette"
+        "path": "./agents/faxette"
       },
       "policy": {
         "installation": "AVAILABLE",

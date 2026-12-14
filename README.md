@@ -38,7 +38,7 @@ VS Code finds plugins you install with Copilot CLI. Without the CLI, run **Chat:
 Antigravity:
 
 ```sh
-agy plugin install https://github.com/goosegods/faxette-plugins/tree/main/plugins/faxette
+agy plugin install https://github.com/goosegods/faxette-plugins/tree/main/antigravity/faxette
 ```
 
 To sign in to Faxette, open `/plugin`, expand Faxette under Installed and choose **Sign in**.
@@ -57,8 +57,9 @@ Setup steps for each app are on [faxette.com/mcp](https://faxette.com/mcp).
 | --- | --- |
 | `plugins/faxette/skills/send-a-fax/SKILL.md` | How the agent finds the number, uploads files and hands over the status page |
 | `plugins/faxette/.mcp.json` | The MCP server, for Claude Code |
-| `plugins/faxette/mcp.json`, `plugin.json` | The same plugin in the Agent Plugins format, for Codex and GitHub Copilot |
-| `plugins/faxette/mcp_config.json`, `.antigravity-plugin/` | The same plugin for Antigravity, with its Marketplace page |
+| `plugins/faxette/.claude-plugin/` | The Claude Code manifest and icon. This folder holds only Claude's files, as Claude's plugin directory requires |
+| `agents/faxette/` | The same plugin in the Agent Plugins format, for Codex and GitHub Copilot, with its own copy of the skill |
+| `antigravity/faxette/` | The same plugin for Antigravity, with its Marketplace page, logo and its own copy of the skill |
 | `.claude-plugin/marketplace.json` | The Claude Code and GitHub Copilot marketplace |
 | `.agents/plugins/marketplace.json` | The Codex marketplace |
 | `registry/server.json` | The server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io) |
@@ -100,7 +101,7 @@ Nothing is sent or charged without the person's agreement. Guests pay on the sta
 
 ## Publishing
 
-Bump `version` in all three `plugin.json` files when the plugin changes.
+Bump `version` in all three `plugin.json` files when the plugin changes: `plugins/faxette/.claude-plugin/plugin.json`, `agents/faxette/plugin.json` and `antigravity/faxette/.antigravity-plugin/plugin.json`. The skill has a copy in each folder; change all three. The Claude copy leaves out shell commands, web addresses and the word link, which Claude's plugin directory refuses.
 
 The server is listed in the MCP Registry as `com.faxette/faxette`. Bump `version` in `registry/server.json` with the server's, then publish it. The `com.faxette/*` names are proven with a DNS TXT record on `faxette.com` ([how](https://modelcontextprotocol.io/registry/authentication.md#dns-authentication)):
 

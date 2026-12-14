@@ -25,20 +25,9 @@ If the person is signed in, Faxette uses their account's email: don't ask, and l
 
 Faxette takes PDFs and photos saved as JPG, PNG, WEBP or HEIC, up to 20 MB each and 10 per fax. Upload them in the order they should be faxed. For each file:
 
-1. Get its size in bytes and its base64 MD5 checksum:
-
-   ```sh
-   wc -c < referral.pdf
-   openssl md5 -binary referral.pdf | base64
-   ```
-
+1. Work out its size in bytes and its MD5 checksum, encoded in base64.
 2. Call `create_document` with the fax number, the filename, the size, the checksum and the content type.
-3. Within 5 minutes, PUT the file's exact bytes to `upload_url`, with one `-H` for each entry in `upload_headers`:
-
-   ```sh
-   curl -sS -f -X PUT --data-binary @referral.pdf -H "Content-Type: application/pdf" "<upload_url>"
-   ```
-
+3. Within 5 minutes, send the file's exact bytes to `upload_url` in a PUT request, with every header listed in `upload_headers`.
 4. Keep the `document_id` for `create_fax`.
 
 If you can't read the files, skip this step and tell the person they'll add their files on the review page or status page.
@@ -79,7 +68,7 @@ Call `get_fax_status` on the same server, with the `status_url`, only when the p
 
 To resend a failed fax, check it with `get_fax` or `get_fax_status`, confirm the fax number with the person (and any corrected number), then call `resend_fax`. It uses the same fax and payment, not a new one.
 
-When the person asks for proof of delivery, call `get_fax_report`. Its links work for 5 minutes. A delivered fax means the machine received it, not that someone read it.
+When the person asks for proof of delivery, call `get_fax_report`. Its report files open for 5 minutes. A delivered fax means the machine received it, not that someone read it.
 
 ## Their faxes
 
@@ -102,7 +91,7 @@ If `payment_option` is null, the organization has neither a plan that covers the
 ### The inbox
 
 - `get_inbound_faxes` lists the faxes an organization received, 25 at a time, newest first, with who sent each, which number it came to and whether the person has read it. Pass `unread: true` for only the unread ones.
-- `get_inbound_fax` gives one fax's details and `pdf_url`, a link to its PDF for 5 minutes, for apps that can download files.
+- `get_inbound_fax` gives one fax's details and `pdf_url`, where its PDF can be fetched for 5 minutes, for apps that can save files.
 - `read_inbound_fax` returns its pages as images, up to 10. Use it only when the person asks what a fax says or wants it summarized.
 
 Opening a fax either way marks it read for the person. A fax that arrived after the organization's plan ended stays locked until an owner restarts the plan, and a fax whose PDF was already deleted has no pages: both return their details only.
